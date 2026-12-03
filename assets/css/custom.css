@@ -837,3 +837,65 @@ main li a:hover,
   color: var(--default-color);
   cursor: pointer;
 }
+
+/*--------------------------------------------------------------
+# LD12 PAPILDOMA. Pasiekimai
+--------------------------------------------------------------*/
+.pazanga .pasiekimu-antraste {
+  text-align: center;
+  margin: 40px 0 20px;
+}
+
+.pazanga .pasiekimai {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+/* Neatrakintas pasiekimas – pilkas ir blankus */
+.pazanga .pasiekimas {
+  width: 230px;
+  text-align: center;
+  background: #f1f1f1;
+  border: 2px dashed #bdbdbd;
+  border-radius: 16px;
+  padding: 20px;
+  opacity: 0.6;
+  filter: grayscale(100%);
+  transition: 0.4s;
+}
+
+.pazanga .pasiekimas .pasiekimo-ikona {
+  font-size: 2.2rem;
+  display: block;
+}
+
+.pazanga .pasiekimas h5 {
+  margin: 8px 0 4px;
+}
+
+.pazanga .pasiekimas p {
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.pazanga .pasiekimas .pasiekimo-busena {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* Atrakintas pasiekimas – spalvotas, ryškus, su rėmeliu */
+.pazanga .pasiekimas.atrakintas {
+  background: #ffffff;
+  border: 2px solid var(--accent-color);
+  opacity: 1;
+  filter: none;
+  box-shadow: 0 6px 20px rgba(194, 24, 91, 0.25);
+}
+
+.pazanga .pasiekimas.atrakintas .pasiekimo-busena {
+  color: var(--accent-color);
+}
