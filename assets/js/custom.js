@@ -1,6 +1,6 @@
 /*--------------------------------------------------------------
 # custom.js – Ievos Masiliauskaitės CV svetainės JavaScript
-# LD11: kontaktų formos apdorojimas
+# LD11: kontaktų formos apdorojimas, validacija ir išvalymas
 --------------------------------------------------------------*/
 
 // Kodas paleidžiamas, kai visas puslapis (HTML) jau įkeltas
@@ -9,32 +9,134 @@ document.addEventListener("DOMContentLoaded", function () {
   // 1. Surandame reikalingus elementus pagal jų id
   const forma = document.getElementById("cvForma");
   const siustiMygtukas = document.getElementById("siustiMygtukas");
+  const isvalytiMygtukas = document.getElementById("isvalytiMygtukas");
   const rezultatai = document.getElementById("rezultatai");
+  const telefonoLaukas = document.getElementById("telefonas");
 
   // Visi privalomi laukai (turi atributą required)
   const privalomiLaukai = forma.querySelectorAll("[required]");
 
-  // 2. Mygtukas „Siųsti“ aktyvus tik tada, kai visi privalomi laukai užpildyti
+  /*------------------------------------------------------------
+  # PAPILDOMA 1. Validacija realiu laiku
+  ------------------------------------------------------------*/
+
+  // Po kiekvienu lauku sukuriame vietą klaidos tekstui
+  privalomiLaukai.forEach(function (laukas) {
+    const klaidosTekstas = document.createElement("div");
+    klaidosTekstas.className = "klaida";
+    laukas.after(klaidosTekstas);
+  });
+
+  // Taisyklės: jei viskas gerai, grąžinama "", jei ne – klaidos tekstas
+  function gautiKlaida(laukas) {
+    const reiksme = laukas.value.trim();
+
+    // a) privalomas laukas negali būti tuščias
+    if (reiksme === "") {
+      return "Šis laukas privalomas";
+    }
+
+    // c) vardą ir pavardę gali sudaryti tik raidės
+    if (laukas.id === "vardas" || laukas.id === "pavarde") {
+      if (!/^\p{L}+$/u.test(reiksme)) {
+        return "Galima naudoti tik raides";
+      }
+    }
+
+    // b) el. pašto formatas: tekstas@tekstas.domenas
+    if (laukas.id === "elPastas") {
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(reiksme)) {
+        return "Neteisingas el. pašto formatas";
+      }
+    }
+
+    // Telefonas turi atitikti formatą +370 6xx xxxxx
+    if (laukas.id === "telefonas") {
+      if (!/^\+370 6\d{2} \d{5}$/.test(reiksme)) {
+        return "Numeris turi būti formato +370 6xx xxxxx";
+      }
+    }
+
+    // d) vertinimai turi būti sveikieji skaičiai nuo 1 iki 10
+    if (laukas.type === "number") {
+      const skaicius = Number(reiksme);
+      if (!Number.isInteger(skaicius) || skaicius < 1 || skaicius > 10) {
+        return "Įveskite skaičių nuo 1 iki 10";
+      }
+    }
+
+    return "";
+  }
+
+  // f) Parodome arba paslepiame klaidą prie konkretaus lauko
+  function rodytiKlaida(laukas) {
+    const klaida = gautiKlaida(laukas);
+    const klaidosTekstas = laukas.nextElementSibling;
+
+    klaidosTekstas.textContent = klaida;
+    laukas.classList.toggle("klaidingas", klaida !== "");
+  }
+
+  // e) „Siųsti“ aktyvus tik tada, kai visi laukai užpildyti ir be klaidų
   function tikrintiMygtuka() {
-    let visiUzpildyti = true;
+    let visiTeisingi = true;
 
     privalomiLaukai.forEach(function (laukas) {
-      if (laukas.value.trim() === "") {
-        visiUzpildyti = false;
+      if (gautiKlaida(laukas) !== "") {
+        visiTeisingi = false;
       }
     });
 
-    siustiMygtukas.disabled = !visiUzpildyti;
+    siustiMygtukas.disabled = !visiTeisingi;
   }
 
-  // Tikriname kaskart, kai vartotojas ką nors įveda
-  forma.addEventListener("input", tikrintiMygtuka);
+  // Tikriname kiekvieną lauką, kai vartotojas jame ką nors įveda
+  privalomiLaukai.forEach(function (laukas) {
+    laukas.addEventListener("input", function () {
+      rodytiKlaida(laukas);
+      tikrintiMygtuka();
+    });
+  });
+
   tikrintiMygtuka(); // pradžioje mygtukas neaktyvus
 
-  // 3. Paspaudus „Siųsti“
+  /*------------------------------------------------------------
+  # PAPILDOMA 2. Telefono numerio formatavimas realiu laiku
+  ------------------------------------------------------------*/
+  telefonoLaukas.addEventListener("input", function () {
+    // Nuimame automatiškai pridėtą „+370 “ pradžią ir paliekame tik skaitmenis
+    let skaitmenys = telefonoLaukas.value.replace(/^\+370\s?/, "").replace(/\D/g, "");
+
+    // b) Apribojame ilgį: po +370 leidžiami tik 8 skaitmenys
+    skaitmenys = skaitmenys.slice(0, 8);
+
+    // c) Automatiškai pridedame +370 ir tarpus: +370 6xx xxxxx
+    let formatuotas = "";
+    if (skaitmenys.length > 0) {
+      formatuotas = "+370 " + skaitmenys.slice(0, 3);
+    }
+    if (skaitmenys.length > 3) {
+      formatuotas += " " + skaitmenys.slice(3);
+    }
+
+    telefonoLaukas.value = formatuotas;
+
+    // Patikriname jau suformatuotą numerį
+    rodytiKlaida(telefonoLaukas);
+    tikrintiMygtuka();
+  });
+
+  /*------------------------------------------------------------
+  # Formos pateikimas („Siųsti“)
+  ------------------------------------------------------------*/
   forma.addEventListener("submit", function (event) {
     // a) Sustabdome numatytąjį pateikimą, kad puslapis nepersikrautų
     event.preventDefault();
+
+    // Saugiklis: jei yra klaidų, nieko nedarome
+    if (siustiMygtukas.disabled) {
+      return;
+    }
 
     // b) Surenkame visas formos vertes į JavaScript objektą
     const duomenys = {
@@ -80,5 +182,25 @@ document.addEventListener("DOMContentLoaded", function () {
 
       rezultatai.appendChild(p);
     });
+  });
+
+  /*------------------------------------------------------------
+  # PAPILDOMA 3. Mygtukas „Išvalyti“
+  ------------------------------------------------------------*/
+  isvalytiMygtukas.addEventListener("click", function () {
+    // Išvalome visus laukus
+    forma.reset();
+
+    // Išvalome pavaizduotus duomenis ir vidurkį
+    rezultatai.innerHTML = "";
+
+    // Pašaliname klaidų pranešimus ir raudonus rėmelius
+    privalomiLaukai.forEach(function (laukas) {
+      laukas.classList.remove("klaidingas");
+      laukas.nextElementSibling.textContent = "";
+    });
+
+    // Grąžiname neaktyvų „Siųsti“ mygtuką
+    tikrintiMygtuka();
   });
 });
