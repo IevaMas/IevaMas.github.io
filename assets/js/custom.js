@@ -224,10 +224,48 @@ document.addEventListener("DOMContentLoaded", function () {
   // 2b. Trys galimos būsenos
   const busenos = ["Planuojama", "Mokomasi", "Atlikta"];
 
+    /*------------------------------------------------------------
+  # PAPILDOMA 1. Būsenų saugojimas naršyklės vietinėje saugykloje
+  ------------------------------------------------------------*/
+  const saugyklosRaktas = "igudziuBusenos";
+
+  // 1b, 1c. Užkrauna išsaugotas būsenas; jei jų nėra – naudoja pradines
+  function uzkrautiIgudzius() {
+    let issaugotos = null;
+
+    try {
+      issaugotos = JSON.parse(localStorage.getItem(saugyklosRaktas));
+    } catch (klaida) {
+      issaugotos = null; // sugadinti arba neprieinami duomenys
+    }
+
+    return pradiniaiIgudziai.map(function (igudis) {
+      let busena = igudis.busena; // pradinė būsena
+
+      if (issaugotos && busenos.includes(issaugotos[igudis.pavadinimas])) {
+        busena = issaugotos[igudis.pavadinimas]; // išsaugota būsena
+      }
+
+      return { pavadinimas: igudis.pavadinimas, busena: busena, xp: igudis.xp };
+    });
+  }
+
+  // 1a. Išsaugo dabartines būsenas, pvz. { "MATLAB": "Atlikta", ... }
+  function issaugotiIgudzius() {
+    const busenuObjektas = {};
+    igudziai.forEach(function (igudis) {
+      busenuObjektas[igudis.pavadinimas] = igudis.busena;
+    });
+
+    try {
+      localStorage.setItem(saugyklosRaktas, JSON.stringify(busenuObjektas));
+    } catch (klaida) {
+      // jei saugykla neprieinama, modulis veikia ir be jos
+    }
+  }
+
   // Darbinė įgūdžių kopija (ją keičiame, pradinė lieka nepaliesta)
-  let igudziai = pradiniaiIgudziai.map(function (igudis) {
-    return { ...igudis };
-  });
+  let igudziai = uzkrautiIgudzius();
 
   // Stulpeliai, į kuriuos dedamos kortelės
   const stulpeliai = {
@@ -367,6 +405,66 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
+    /*------------------------------------------------------------
+  # PAPILDOMA 2. Pasiekimų sistema
+  ------------------------------------------------------------*/
+  const pasiekimai = [
+    {
+      pavadinimas: "Įgūdžių atradėjas",
+      aprasymas: "Atlikite bent 1 įgūdį",
+      ikona: "🌱",
+      salyga: function (atlikta, lygis) { return atlikta >= 1; }
+    },
+    {
+      pavadinimas: "Įgūdžių meistras",
+      aprasymas: "Atlikite bent 4 įgūdžius",
+      ikona: "🏅",
+      salyga: function (atlikta, lygis) { return atlikta >= 4; }
+    },
+    {
+      pavadinimas: "Įgūdžių ekspertas",
+      aprasymas: "Pasiekite 4 lygį",
+      ikona: "👑",
+      salyga: function (atlikta, lygis) { return lygis === 4; }
+    }
+  ];
+
+  function atnaujintiPasiekimus(atlikta, lygis) {
+    const konteineris = document.getElementById("pasiekimai");
+    konteineris.innerHTML = "";
+
+    // 2b. Rodomos visos pasiekimų kortelės, ir atrakintos, ir ne
+    pasiekimai.forEach(function (pasiekimas) {
+      const atrakintas = pasiekimas.salyga(atlikta, lygis);
+
+      const kortele = document.createElement("div");
+      kortele.className = "pasiekimas";
+      // 2c. Atrakintas pasiekimas gauna kitą stilių
+      if (atrakintas) {
+        kortele.classList.add("atrakintas");
+      }
+
+      const ikona = document.createElement("span");
+      ikona.className = "pasiekimo-ikona";
+      ikona.textContent = atrakintas ? pasiekimas.ikona : "🔒";
+
+      const pavadinimas = document.createElement("h5");
+      pavadinimas.textContent = pasiekimas.pavadinimas;
+
+      const aprasymas = document.createElement("p");
+      aprasymas.textContent = pasiekimas.aprasymas;
+
+      const busena = document.createElement("span");
+      busena.className = "pasiekimo-busena";
+      busena.textContent = atrakintas ? "Atrakinta" : "Neatrakinta";
+
+      kortele.appendChild(ikona);
+      kortele.appendChild(pavadinimas);
+      kortele.appendChild(aprasymas);
+      kortele.appendChild(busena);
+      konteineris.appendChild(kortele);
+    });
+  }
   /*------------------------------------------------------------
   # Pagrindinė funkcija: viską perskaičiuoja ir atnaujina (4d)
   ------------------------------------------------------------*/
@@ -383,6 +481,13 @@ document.addEventListener("DOMContentLoaded", function () {
     atnaujintiProgresoJuosta(xp, lygioInfo);
     atnaujintiStatistika();
     atnaujintiIkonele(lygioInfo.lygis);
+    
+    // Papildoma: pasiekimai ir būsenų išsaugojimas
+    const atlikta = igudziai.filter(function (igudis) {
+      return igudis.busena === "Atlikta";
+    }).length;
+    atnaujintiPasiekimus(atlikta, lygioInfo.lygis);
+    issaugotiIgudzius();
   }
 
   // Paleidžiame modulį pirmą kartą
