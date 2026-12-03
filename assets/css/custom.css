@@ -692,3 +692,148 @@ main li a:hover,
   transform: none;
   box-shadow: none;
 }
+
+/*--------------------------------------------------------------
+# LD12. Kompetencijų pažangos modulis
+--------------------------------------------------------------*/
+
+/* Profilio blokas: ikonėlė, informacija ir statistika */
+.pazanga .profilis {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 30px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 25px 30px;
+  margin-bottom: 30px;
+  box-shadow: 0 6px 24px rgba(106, 27, 77, 0.12);
+}
+
+.pazanga .profilis img {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  border: 4px solid var(--accent-color);
+  background: #fce4ec;
+}
+
+.pazanga .profilio-info {
+  flex: 1;
+  min-width: 220px;
+}
+
+.pazanga .profilio-info h3 {
+  margin-bottom: 8px;
+}
+
+.pazanga .profilio-info p {
+  margin: 0 0 4px;
+}
+
+/* XP progreso juosta */
+.pazanga .xp-juosta {
+  height: 16px;
+  background: #fce4ec;
+  border-radius: 20px;
+  margin-top: 12px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.12);
+}
+
+.pazanga .xp-juosta-uzpildyta {
+  height: 100%;
+  width: 0;
+  border-radius: 20px;
+  background: linear-gradient(90deg, var(--accent-color), var(--highlight-color));
+  transition: width 0.6s ease;
+}
+
+.pazanga .xp-tekstas {
+  font-size: 0.9rem;
+  margin-top: 6px;
+}
+
+/* Statistika */
+.pazanga .statistika {
+  display: flex;
+  gap: 15px;
+}
+
+.pazanga .stat {
+  text-align: center;
+  background: #fff5f8;
+  border: 1px solid #f8bbd0;
+  border-radius: 12px;
+  padding: 12px 16px;
+  min-width: 100px;
+}
+
+.pazanga .stat span {
+  display: block;
+  font-family: var(--heading-font);
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--accent-color);
+}
+
+.pazanga .stat small {
+  font-size: 0.8rem;
+}
+
+/* Kanban stulpeliai */
+.pazanga .kanban-stulpelis {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 20px;
+  height: 100%;
+  border-top: 5px solid var(--highlight-color);
+  box-shadow: 0 4px 16px rgba(106, 27, 77, 0.1);
+}
+
+.pazanga .kanban .col-lg-4:last-child .kanban-stulpelis {
+  border-top-color: var(--accent-color);
+}
+
+.pazanga .kanban-stulpelis h4 {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.pazanga .kanban-korteles {
+  min-height: 80px;
+}
+
+/* Įgūdžio kortelė */
+.pazanga .igudzio-kortele {
+  background: #fff5f8;
+  border: 1px solid #f8bbd0;
+  border-radius: 12px;
+  padding: 12px 15px;
+  margin-bottom: 12px;
+}
+
+.pazanga .igudzio-kortele h5 {
+  margin: 0 0 4px;
+}
+
+.pazanga .kortele-xp {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #ffffff;
+  background: var(--accent-color);
+  border-radius: 20px;
+  padding: 2px 10px;
+  margin-bottom: 10px;
+}
+
+.pazanga .igudzio-kortele select {
+  width: 100%;
+  padding: 6px 10px;
+  border: 1px solid #f8bbd0;
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--default-color);
+  cursor: pointer;
+}
