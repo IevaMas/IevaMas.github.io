@@ -48,6 +48,7 @@
         <li><a href="#hero" class="active"><i class="bi bi-house navicon"></i><span>Pagrindinis</span></a></li>
         <li><a href="#about"><i class="bi bi-person navicon"></i><span>Apie</span></a></li>
         <li><a href="#resume"><i class="bi bi-file-earmark-text navicon"></i><span>Patirtis</span></a></li>
+                <li><a href="#pazanga"><i class="bi bi-trophy navicon"></i><span>Pažanga</span></a></li>
         <li><a href="#portfolio"><i class="bi bi-images navicon"></i><span>Projektai</span></a></li>
         <li><a href="#services"><i class="bi bi-hdd-stack navicon"></i><span>Paslaugos</span></a></li>
         <li><a href="#contact"><i class="bi bi-envelope navicon"></i><span> Kontaktai</span></a></li>
@@ -268,6 +269,66 @@ Be studijų turiu darbo patirties prekybos salėje ir klientų aptarnavimo srity
       </div>
 
     </section><!-- /Resume Section -->
+
+        <!-- Kompetencijų pažangos modulis (LD12) -->
+    <section id="pazanga" class="pazanga section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Kompetencijų pažanga</h2>
+        <p>Keiskite įgūdžių būsenas ir stebėkite, kaip auga patirties taškai, lygis ir rangas.</p>
+      </div><!-- End Section Title -->
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <!-- Vartotojo profilis: ikonėlė, XP, lygis, rangas, progreso juosta -->
+        <div class="profilis">
+          <img id="vartotojoIkonele" src="assets/img/avatar-lygis1.svg" alt="Vartotojo ikonėlė pagal lygį">
+
+          <div class="profilio-info">
+            <h3 id="rangas">Pradedantysis</h3>
+            <p><strong>Lygis:</strong> <span id="lygis">1</span></p>
+            <p><strong>Patirties taškai:</strong> <span id="bendrasXP">0</span> XP</p>
+
+            <div class="xp-juosta">
+              <div id="xpJuostaUzpildyta" class="xp-juosta-uzpildyta"></div>
+            </div>
+            <p id="xpIkiLygio" class="xp-tekstas"></p>
+          </div>
+
+          <!-- Statistika -->
+          <div class="statistika">
+            <div class="stat"><span id="statViso">0</span><small>Iš viso įgūdžių</small></div>
+            <div class="stat"><span id="statAtlikta">0</span><small>Atlikta</small></div>
+            <div class="stat"><span id="statProcentai">0%</span><small>Atlikta procentais</small></div>
+          </div>
+        </div>
+
+        <!-- Įgūdžių lenta (Kanban): kortelės sugeneruojamos JavaScript -->
+        <div class="row gy-4 kanban">
+          <div class="col-lg-4">
+            <div class="kanban-stulpelis">
+              <h4>Planuojama</h4>
+              <div id="stulpelisPlanuojama" class="kanban-korteles"></div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="kanban-stulpelis">
+              <h4>Mokomasi</h4>
+              <div id="stulpelisMokomasi" class="kanban-korteles"></div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="kanban-stulpelis">
+              <h4>Atlikta</h4>
+              <div id="stulpelisAtlikta" class="kanban-korteles"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /Kompetencijų pažangos modulis -->
 
     <!-- Portfolio Section -->
         <section id="portfolio" class="portfolio section">
