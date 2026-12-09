@@ -43,9 +43,10 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }
 
-    // b) el. pašto formatas: tekstas@tekstas.domenas
+    // b) el. pašto formatas: vardas@domenas.lt
+    //    leidžiamos tik lotyniškos raidės, skaičiai ir . _ - (be tarpų ir kitų simbolių)
     if (laukas.id === "elPastas") {
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(reiksme)) {
+      if (!/^[A-Za-z0-9._-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(reiksme)) {
         return "Neteisingas el. pašto formatas";
       }
     }
